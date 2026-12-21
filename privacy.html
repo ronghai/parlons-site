@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="Privacy policy — Parlons" data-zh="隐私政策 — Parlons">Privacy policy — Parlons</title>
+<meta name="description" content="French practice for reading aloud, words and grammar.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+:root {
+  --bg: #FFFFFF; --text: #4B4B4B; --muted: #777777; --line: #E5E5E5;
+  --green: #58CC02; --green-edge: #58A700; --blue: #1CB0F6; --blue-edge: #1899D6;
+  --tile: #FFFFFF; --tile-edge: #E5E5E5;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #131F24; --text: #F1F7FB; --muted: #A0AEB5; --line: #37464F;
+          --tile: #131F24; --tile-edge: #37464F; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/1.6 ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+}
+main { max-width: 680px; margin: 0 auto; padding: 24px 20px 48px; }
+header.bar { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  max-width: 680px; margin: 0 auto; padding: 16px 20px 0; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px;
+  color: var(--text); text-decoration: none; }
+.brand img { width: 36px; height: 36px; border-radius: 9px; }
+h1 { font-size: 34px; line-height: 1.2; font-weight: 900; margin: 24px 0 8px; }
+h2 { font-size: 21px; font-weight: 800; color: var(--blue); margin: 32px 0 6px; }
+p { margin: 0 0 12px; }
+.muted { color: var(--muted); }
+a { color: var(--blue); font-weight: 700; }
+.hero { text-align: center; padding-top: 16px; }
+.hero img { width: 112px; height: 112px; border-radius: 26px; }
+.hero h1 { margin-top: 16px; }
+.lead { font-size: 19px; color: var(--muted); }
+.buttons { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 8px; }
+.brick { flex: 1 1 200px; display: block; text-align: center; text-decoration: none;
+  font-weight: 800; font-size: 17px; padding: 14px 16px; border-radius: 16px;
+  border: 2px solid var(--tile-edge); box-shadow: 0 4px 0 var(--tile-edge);
+  background: var(--tile); color: var(--blue); }
+.brick.primary { background: var(--green); border-color: var(--green-edge);
+  box-shadow: 0 4px 0 var(--green-edge); color: #FFFFFF; }
+.brick:active { transform: translateY(4px); box-shadow: none; }
+.lang { font: inherit; font-weight: 800; font-size: 15px; color: var(--blue); cursor: pointer;
+  background: var(--tile); border: 2px solid var(--tile-edge); box-shadow: 0 3px 0 var(--tile-edge);
+  border-radius: 12px; padding: 6px 12px; }
+.features h2 { margin-top: 28px; }
+footer { max-width: 680px; margin: 0 auto; padding: 24px 20px 40px; border-top: 2px solid var(--line);
+  color: var(--muted); font-size: 14px; }
+footer nav { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+.todo { background: #FFC800; color: #4B4B4B; padding: 0 6px; border-radius: 6px; }
+html[data-lang="en"] .zh, html[data-lang="zh"] .en { display: none; }
+</style>
+<script>
+(function () {
+  var root = document.documentElement;
+  function apply(lang) {
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang === 'zh' ? 'zh-Hans' : 'en');
+    var t = document.querySelector('title');
+    if (t) t.textContent = t.getAttribute('data-' + lang);
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  var prefersZh = (navigator.language || '').toLowerCase().indexOf('zh') === 0;
+  apply(saved || (prefersZh ? 'zh' : 'en'));
+  document.addEventListener('click', function (event) {
+    if (!event.target.closest('.lang')) return;
+    var next = root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
+    try { localStorage.setItem('lang', next); } catch (e) {}
+    apply(next);
+  });
+})();
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html"><img src="icon.png" alt="">Parlons</a>
+  <button class="lang" type="button"><span class="en">中文</span><span class="zh">English</span></button>
+</header>
+<main>
+<h1 class="en" lang="en">Privacy policy</h1>
+<h1 class="zh" lang="zh-Hans">隐私政策</h1>
+<p class="en muted" lang="en">Last updated: December 16, 2026</p>
+<p class="zh muted" lang="zh-Hans">更新日期：2026 年 12 月 16 日</p>
+<h2 class="en" lang="en">In short</h2>
+<h2 class="zh" lang="zh-Hans">概要</h2>
+<p class="en" lang="en">Parlons has no accounts, no ads, no analytics and no tracking. The developer does not receive any of your data. Your practice stays on your device unless you choose to use OpenAI analysis.</p>
+<p class="zh" lang="zh-Hans">Parlons 没有账号、广告、统计分析，也不追踪你。开发者收不到你的任何数据。除非你选择使用 OpenAI 分析，你的练习内容都只留在你的设备上。</p>
+<h2 class="en" lang="en">What is stored on your device</h2>
+<h2 class="zh" lang="zh-Hans">存在你设备上的内容</h2>
+<p class="en" lang="en">Your practice history and scores, saved words and sentences, learning progress and settings are stored in the app on your device. Your OpenAI API key, if you add one, is stored in the device keychain. If iCloud sync is turned on in a future version, this data syncs through your own iCloud account.</p>
+<p class="zh" lang="zh-Hans">练习记录和得分、收藏的单词和句子、学习进度和设置都保存在你设备上的 App 里。如果你填了 OpenAI API 密钥，它存在设备的钥匙串里。如果以后的版本开启了 iCloud 同步，这些数据会通过你自己的 iCloud 账户同步。</p>
+<h2 class="en" lang="en">Microphone and speech recognition</h2>
+<h2 class="zh" lang="zh-Hans">麦克风和语音识别</h2>
+<p class="en" lang="en">Parlons records your voice only while you are reading a sentence. Recordings are kept in a temporary folder for analysis and replay, and are not saved in your history. Speech recognition runs on your device when the device supports it; otherwise Apple's speech recognition service may process the audio, under Apple's privacy policy.</p>
+<p class="zh" lang="zh-Hans">Parlons 只在你朗读句子时录音。录音存在临时文件夹里，用于分析和回放，不会保存在练习记录里。设备支持时，语音识别在本机完成；否则可能由 Apple 的语音识别服务处理，适用 Apple 的隐私政策。</p>
+<h2 class="en" lang="en">OpenAI analysis (optional)</h2>
+<h2 class="zh" lang="zh-Hans">OpenAI 分析（可选）</h2>
+<p class="en" lang="en">If you add your own OpenAI API key and allow it, each recording and the sentence you read are sent from your device directly to OpenAI for analysis. When you ask for AI-written sentences, the topic you type is sent too. OpenAI handles this data under its own privacy policy and terms; it is billed to your OpenAI account. You can stop at any time by turning off "Analyze with OpenAI" or removing your key.</p>
+<p class="zh" lang="zh-Hans">如果你填入自己的 OpenAI API 密钥并同意，每次录音和你朗读的句子会从你的设备直接发给 OpenAI 分析。让 AI 出句子时，你输入的主题也会发送。OpenAI 按它自己的隐私政策和条款处理这些数据，费用记在你的 OpenAI 账户上。你随时可以关闭「用 OpenAI 分析」或删除密钥来停止。</p>
+<p class="en" lang="en"><a href="https://openai.com/policies/privacy-policy/">OpenAI privacy policy</a></p>
+<p class="zh" lang="zh-Hans"><a href="https://openai.com/policies/privacy-policy/">OpenAI 隐私政策</a></p>
+<h2 class="en" lang="en">Exporting and deleting your data</h2>
+<h2 class="zh" lang="zh-Hans">导出和删除数据</h2>
+<p class="en" lang="en">Settings &gt; Data lets you export a copy of your data or clear your history and progress. Deleting the app removes all of its data from the device.</p>
+<p class="zh" lang="zh-Hans">在「设置 &gt; 数据」里可以导出数据副本，或清除练习记录和进度。删除 App 会从设备上删除它的全部数据。</p>
+<h2 class="en" lang="en">Children</h2>
+<h2 class="zh" lang="zh-Hans">儿童</h2>
+<p class="en" lang="en">Parlons does not collect personal information from anyone, including children.</p>
+<p class="zh" lang="zh-Hans">Parlons 不收集任何人（包括儿童）的个人信息。</p>
+<h2 class="en" lang="en">Changes</h2>
+<h2 class="zh" lang="zh-Hans">变更</h2>
+<p class="en" lang="en">If this policy changes, the new version will appear in the app with a new date.</p>
+<p class="zh" lang="zh-Hans">如果本政策有变更，新版本会连同新的日期显示在 App 里。</p>
+<h2 class="en" lang="en">Contact</h2>
+<h2 class="zh" lang="zh-Hans">联系我们</h2>
+<p class="en" lang="en">Questions about this policy: <span class="todo">support@…</span></p>
+<p class="zh" lang="zh-Hans">对这份隐私政策有疑问，请写信到 <span class="todo">support@…</span>。</p>
+</main>
+<footer>
+  <nav>
+    <a href="index.html"><span class="en">Home</span><span class="zh">首页</span></a>
+    <a href="privacy.html"><span class="en">Privacy policy</span><span class="zh">隐私政策</span></a>
+    <a href="support.html"><span class="en">Support</span><span class="zh">技术支持</span></a>
+  </nav>
+  <div>Parlons</div>
+</footer>
+</body>
+</html>
