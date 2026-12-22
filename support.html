@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-en="Support — Parlons" data-zh="技术支持 — Parlons">Support — Parlons</title>
+<title data-en="Support — Parlons" data-zh="技术支持 — Parlons" data-fr="Assistance — Parlons">Support — Parlons</title>
 <meta name="description" content="French practice for reading aloud, words and grammar.">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -46,34 +46,40 @@ a { color: var(--blue); font-weight: 700; }
 .brick.primary { background: var(--green); border-color: var(--green-edge);
   box-shadow: 0 4px 0 var(--green-edge); color: #FFFFFF; }
 .brick:active { transform: translateY(4px); box-shadow: none; }
-.lang { font: inherit; font-weight: 800; font-size: 15px; color: var(--blue); cursor: pointer;
+.langs { display: flex; gap: 6px; }
+.langs button { font: inherit; font-weight: 800; font-size: 15px; color: var(--blue); cursor: pointer;
   background: var(--tile); border: 2px solid var(--tile-edge); box-shadow: 0 3px 0 var(--tile-edge);
-  border-radius: 12px; padding: 6px 12px; }
+  border-radius: 12px; padding: 6px 10px; min-width: 44px; }
+.langs button:active { transform: translateY(3px); box-shadow: none; }
+html[data-lang="en"] .langs [data-set="en"], html[data-lang="zh"] .langs [data-set="zh"], html[data-lang="fr"] .langs [data-set="fr"] { background: var(--blue); border-color: var(--blue-edge);
+  box-shadow: 0 3px 0 var(--blue-edge); color: #FFFFFF; }
 .features h2 { margin-top: 28px; }
 footer { max-width: 680px; margin: 0 auto; padding: 24px 20px 40px; border-top: 2px solid var(--line);
   color: var(--muted); font-size: 14px; }
 footer nav { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
 .todo { background: #FFC800; color: #4B4B4B; padding: 0 6px; border-radius: 6px; }
-html[data-lang="en"] .zh, html[data-lang="zh"] .en { display: none; }
+html[data-lang="en"] .zh, html[data-lang="en"] .fr, html[data-lang="zh"] .en, html[data-lang="zh"] .fr, html[data-lang="fr"] .en, html[data-lang="fr"] .zh { display: none; }
 </style>
 <script>
 (function () {
   var root = document.documentElement;
+  var names = { en: 'en', zh: 'zh-Hans', fr: 'fr' };
   function apply(lang) {
     root.setAttribute('data-lang', lang);
-    root.setAttribute('lang', lang === 'zh' ? 'zh-Hans' : 'en');
+    root.setAttribute('lang', names[lang]);
     var t = document.querySelector('title');
     if (t) t.textContent = t.getAttribute('data-' + lang);
   }
   var saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) {}
-  var prefersZh = (navigator.language || '').toLowerCase().indexOf('zh') === 0;
-  apply(saved || (prefersZh ? 'zh' : 'en'));
+  var browser = (navigator.language || '').toLowerCase().slice(0, 2);
+  apply(names[saved] ? saved : (names[browser] ? browser : 'en'));
   document.addEventListener('click', function (event) {
-    if (!event.target.closest('.lang')) return;
-    var next = root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
-    try { localStorage.setItem('lang', next); } catch (e) {}
-    apply(next);
+    var button = event.target.closest('[data-set]');
+    if (!button) return;
+    var lang = button.getAttribute('data-set');
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+    apply(lang);
   });
 })();
 </script>
@@ -81,39 +87,54 @@ html[data-lang="en"] .zh, html[data-lang="zh"] .en { display: none; }
 <body>
 <header class="bar">
   <a class="brand" href="index.html"><img src="icon.png" alt="">Parlons</a>
-  <button class="lang" type="button"><span class="en">中文</span><span class="zh">English</span></button>
+  <div class="langs">
+    <button type="button" data-set="en" lang="en" aria-label="English">EN</button>
+    <button type="button" data-set="zh" lang="zh-Hans" aria-label="简体中文">中文</button>
+    <button type="button" data-set="fr" lang="fr" aria-label="Français">FR</button>
+  </div>
 </header>
 <main>
 <h1 class="en" lang="en">Support</h1>
 <h1 class="zh" lang="zh-Hans">技术支持</h1>
+<h1 class="fr" lang="fr">Assistance</h1>
 <p class="en" lang="en">Questions, problems or suggestions? Write to <a href="mailto:parlons.support@ryanwei.app">parlons.support@ryanwei.app</a>. Please mention your device and iOS version.</p>
 <p class="zh" lang="zh-Hans">有问题或建议，请写信到 <a href="mailto:parlons.support@ryanwei.app">parlons.support@ryanwei.app</a>，并注明你的设备型号和 iOS 版本。</p>
+<p class="fr" lang="fr">Une question, un problème ou une suggestion ? Écrivez à <a href="mailto:parlons.support@ryanwei.app">parlons.support@ryanwei.app</a>, en précisant votre appareil et votre version d'iOS.</p>
 <h2 class="en" lang="en">Common questions</h2>
 <h2 class="zh" lang="zh-Hans">常见问题</h2>
+<h2 class="fr" lang="fr">Questions fréquentes</h2>
 <p class="en" lang="en"><strong>How do I turn on AI feedback?</strong><br>In the app, open Settings &gt; Pronunciation analysis, paste your own OpenAI API key and tap Verify key. Then turn on Analyze with OpenAI and allow sending recordings to OpenAI. Usage is billed by OpenAI to your own account.</p>
 <p class="zh" lang="zh-Hans"><strong>怎么打开 AI 点评？</strong><br>在 App 里打开「设置 &gt; 发音分析」，粘贴你自己的 OpenAI API 密钥，点「验证密钥」，再打开「用 OpenAI 分析发音」，并允许把录音发送给 OpenAI。费用由 OpenAI 按它的价格从你自己的账户扣。</p>
+<p class="fr" lang="fr"><strong>Comment activer les retours de l'IA ?</strong><br>Dans l'app, ouvrez Settings &gt; Pronunciation analysis, collez votre propre clé d'API OpenAI et touchez Verify key. Activez ensuite Analyze with OpenAI et autorisez l'envoi des enregistrements à OpenAI. L'utilisation est facturée par OpenAI sur votre propre compte.</p>
 <p class="en" lang="en"><strong>Do I need an OpenAI key?</strong><br>No. Without a key, Parlons uses Apple's speech recognition on your device and shows which words were understood. Words, grammar and everything else work the same.</p>
 <p class="zh" lang="zh-Hans"><strong>一定要 OpenAI 密钥吗？</strong><br>不用。没有密钥时，Parlons 用 iPhone 自带的语音识别，告诉你每个词有没有被听懂。单词、语法等其他功能都一样能用。</p>
+<p class="fr" lang="fr"><strong>Faut-il une clé OpenAI ?</strong><br>Non. Sans clé, Parlons utilise la reconnaissance vocale d'Apple sur votre appareil et indique quels mots ont été compris. Le vocabulaire, la grammaire et tout le reste fonctionnent de la même façon.</p>
 <p class="en" lang="en"><strong>The app can't hear me.</strong><br>Open the iPhone Settings app, tap Parlons, and turn on Microphone and Speech Recognition.</p>
 <p class="zh" lang="zh-Hans"><strong>App 听不到我说话。</strong><br>打开 iPhone 的「设置」，找到 Parlons，打开「麦克风」和「语音识别」。</p>
+<p class="fr" lang="fr"><strong>L'app ne m'entend pas.</strong><br>Ouvrez l'app Réglages de l'iPhone, touchez Parlons, puis activez Micro et Reconnaissance vocale.</p>
 <p class="en" lang="en"><strong>I use Bluetooth headphones.</strong><br>Audio plays in your headphones and, by default, the phone's microphone records you for the best quality. To record with the headphones' microphone instead, turn on Settings &gt; Sound &amp; voice &gt; Record with headphone mic.</p>
 <p class="zh" lang="zh-Hans"><strong>我用蓝牙耳机。</strong><br>声音从耳机播放；默认用手机麦克风录音，音质最好。想改用耳机麦克风录音，打开「设置 &gt; 声音与语音 &gt; 用耳机麦克风录音」。</p>
+<p class="fr" lang="fr"><strong>J'utilise des écouteurs Bluetooth.</strong><br>Le son passe dans vos écouteurs et, par défaut, c'est le micro du téléphone qui vous enregistre, pour la meilleure qualité. Pour enregistrer avec le micro des écouteurs, activez Settings &gt; Sound &amp; voice &gt; Record with headphone mic.</p>
 <p class="en" lang="en"><strong>Can the French voice sound more natural?</strong><br>Yes. In the iPhone Settings app, go to Accessibility &gt; Read &amp; Speak &gt; Voices &gt; French and download an Enhanced or Premium voice.</p>
 <p class="zh" lang="zh-Hans"><strong>示范朗读的声音能更自然吗？</strong><br>可以。在 iPhone 的「设置 &gt; 辅助功能 &gt; 朗读内容 &gt; 声音 &gt; 法语」里下载「优化」或「高音质」语音。</p>
+<p class="fr" lang="fr"><strong>La voix française peut-elle être plus naturelle ?</strong><br>Oui. Dans l'app Réglages de l'iPhone, allez dans Accessibilité &gt; Contenu énoncé &gt; Voix &gt; Français et téléchargez une voix « Améliorée » ou « Premium ».</p>
 <p class="en" lang="en"><strong>How do I switch the interface language?</strong><br>In the iPhone Settings app, tap Parlons &gt; Language, and choose English or Simplified Chinese.</p>
 <p class="zh" lang="zh-Hans"><strong>怎么切换界面语言？</strong><br>在 iPhone 的「设置 &gt; Parlons &gt; 语言」里选择英语或简体中文。</p>
+<p class="fr" lang="fr"><strong>Comment changer la langue de l'interface ?</strong><br>Dans l'app Réglages de l'iPhone, touchez Parlons &gt; Langue, puis choisissez l'anglais ou le chinois simplifié. L'interface n'existe pas encore en français.</p>
 <p class="en" lang="en"><strong>How do I move my progress to a new device?</strong><br>In Settings &gt; Data, tap Export backup and save the file. On the new device, use Import backup.</p>
 <p class="zh" lang="zh-Hans"><strong>怎么把学习记录搬到新设备？</strong><br>在「设置 &gt; 数据」里点「导出备份」并保存文件，到新设备上点「导入备份」。</p>
+<p class="fr" lang="fr"><strong>Comment transférer ma progression sur un nouvel appareil ?</strong><br>Dans Settings &gt; Data, touchez Export backup et enregistrez le fichier. Sur le nouvel appareil, utilisez Import backup.</p>
 <p class="en" lang="en"><strong>How do I delete my data?</strong><br>In Settings &gt; Data, tap Clear history and progress. Deleting the app removes all of its data from the device.</p>
 <p class="zh" lang="zh-Hans"><strong>怎么删除我的数据？</strong><br>在「设置 &gt; 数据」里点「清空练习记录和学习进度」。删除 App 会删掉它在这台设备上的全部数据。</p>
+<p class="fr" lang="fr"><strong>Comment supprimer mes données ?</strong><br>Dans Settings &gt; Data, touchez Clear history and progress. Supprimer l'app efface toutes ses données de l'appareil.</p>
 </main>
 <footer>
   <nav>
-    <a href="index.html"><span class="en">Home</span><span class="zh">首页</span></a>
-    <a href="privacy.html"><span class="en">Privacy policy</span><span class="zh">隐私政策</span></a>
-    <a href="support.html"><span class="en">Support</span><span class="zh">技术支持</span></a>
+    <a href="index.html"><span class="en" lang="en">Home</span><span class="zh" lang="zh-Hans">首页</span><span class="fr" lang="fr">Accueil</span></a>
+    <a href="privacy.html"><span class="en" lang="en">Privacy policy</span><span class="zh" lang="zh-Hans">隐私政策</span><span class="fr" lang="fr">Confidentialité</span></a>
+    <a href="support.html"><span class="en" lang="en">Support</span><span class="zh" lang="zh-Hans">技术支持</span><span class="fr" lang="fr">Assistance</span></a>
   </nav>
-  <div>Parlons</div>
+  <div>© 2026 Ryan Wei</div>
 </footer>
 </body>
 </html>

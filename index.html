@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-en="Parlons — French practice" data-zh="Parlons — 法语练习">Parlons — French practice</title>
+<title data-en="Parlons — French practice" data-zh="Parlons — 法语练习" data-fr="Parlons — pratique du français">Parlons — French practice</title>
 <meta name="description" content="French practice for reading aloud, words and grammar.">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -46,34 +46,40 @@ a { color: var(--blue); font-weight: 700; }
 .brick.primary { background: var(--green); border-color: var(--green-edge);
   box-shadow: 0 4px 0 var(--green-edge); color: #FFFFFF; }
 .brick:active { transform: translateY(4px); box-shadow: none; }
-.lang { font: inherit; font-weight: 800; font-size: 15px; color: var(--blue); cursor: pointer;
+.langs { display: flex; gap: 6px; }
+.langs button { font: inherit; font-weight: 800; font-size: 15px; color: var(--blue); cursor: pointer;
   background: var(--tile); border: 2px solid var(--tile-edge); box-shadow: 0 3px 0 var(--tile-edge);
-  border-radius: 12px; padding: 6px 12px; }
+  border-radius: 12px; padding: 6px 10px; min-width: 44px; }
+.langs button:active { transform: translateY(3px); box-shadow: none; }
+html[data-lang="en"] .langs [data-set="en"], html[data-lang="zh"] .langs [data-set="zh"], html[data-lang="fr"] .langs [data-set="fr"] { background: var(--blue); border-color: var(--blue-edge);
+  box-shadow: 0 3px 0 var(--blue-edge); color: #FFFFFF; }
 .features h2 { margin-top: 28px; }
 footer { max-width: 680px; margin: 0 auto; padding: 24px 20px 40px; border-top: 2px solid var(--line);
   color: var(--muted); font-size: 14px; }
 footer nav { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
 .todo { background: #FFC800; color: #4B4B4B; padding: 0 6px; border-radius: 6px; }
-html[data-lang="en"] .zh, html[data-lang="zh"] .en { display: none; }
+html[data-lang="en"] .zh, html[data-lang="en"] .fr, html[data-lang="zh"] .en, html[data-lang="zh"] .fr, html[data-lang="fr"] .en, html[data-lang="fr"] .zh { display: none; }
 </style>
 <script>
 (function () {
   var root = document.documentElement;
+  var names = { en: 'en', zh: 'zh-Hans', fr: 'fr' };
   function apply(lang) {
     root.setAttribute('data-lang', lang);
-    root.setAttribute('lang', lang === 'zh' ? 'zh-Hans' : 'en');
+    root.setAttribute('lang', names[lang]);
     var t = document.querySelector('title');
     if (t) t.textContent = t.getAttribute('data-' + lang);
   }
   var saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) {}
-  var prefersZh = (navigator.language || '').toLowerCase().indexOf('zh') === 0;
-  apply(saved || (prefersZh ? 'zh' : 'en'));
+  var browser = (navigator.language || '').toLowerCase().slice(0, 2);
+  apply(names[saved] ? saved : (names[browser] ? browser : 'en'));
   document.addEventListener('click', function (event) {
-    if (!event.target.closest('.lang')) return;
-    var next = root.getAttribute('data-lang') === 'zh' ? 'en' : 'zh';
-    try { localStorage.setItem('lang', next); } catch (e) {}
-    apply(next);
+    var button = event.target.closest('[data-set]');
+    if (!button) return;
+    var lang = button.getAttribute('data-set');
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+    apply(lang);
   });
 })();
 </script>
@@ -81,7 +87,11 @@ html[data-lang="en"] .zh, html[data-lang="zh"] .en { display: none; }
 <body>
 <header class="bar">
   <a class="brand" href="index.html"><img src="icon.png" alt="">Parlons</a>
-  <button class="lang" type="button"><span class="en">中文</span><span class="zh">English</span></button>
+  <div class="langs">
+    <button type="button" data-set="en" lang="en" aria-label="English">EN</button>
+    <button type="button" data-set="zh" lang="zh-Hans" aria-label="简体中文">中文</button>
+    <button type="button" data-set="fr" lang="fr" aria-label="Français">FR</button>
+  </div>
 </header>
 <main>
 <section class="hero">
@@ -89,45 +99,58 @@ html[data-lang="en"] .zh, html[data-lang="zh"] .en { display: none; }
 <h1>Parlons</h1>
 <p class="en lead" lang="en">French practice for reading aloud, words and grammar.</p>
 <p class="zh lead" lang="zh-Hans">朗读、单词、语法，一起练法语。</p>
+<p class="fr lead" lang="fr">Pratiquez le français : lecture à voix haute, vocabulaire et grammaire.</p>
 </section>
 <p class="en" lang="en">Parlons helps you practice French: read sentences aloud and get feedback on your pronunciation, learn words with flashcards and quizzes, and practice grammar with short lessons and exercises.</p>
 <p class="zh" lang="zh-Hans">Parlons 帮你练法语：朗读句子并获得发音反馈，用卡片和测验背单词，通过短小的讲解和练习学语法。</p>
+<p class="fr" lang="fr">Parlons vous aide à pratiquer le français : lisez des phrases à voix haute et recevez un retour sur votre prononciation, apprenez du vocabulaire avec des cartes et des quiz, et travaillez la grammaire avec de courtes leçons et des exercices.</p>
 <div class="features">
 <h2 class="en" lang="en">Read aloud, get feedback</h2>
 <h2 class="zh" lang="zh-Hans">朗读，得到反馈</h2>
+<h2 class="fr" lang="fr">Lisez à voix haute, recevez un retour</h2>
 <p class="en" lang="en">Read French sentences aloud and see which words came through clearly. Add your own OpenAI key and AI listens to your recording, scores every word and suggests corrections.</p>
 <p class="zh" lang="zh-Hans">朗读法语句子，看看哪些词读清楚了。填入你自己的 OpenAI 密钥后，AI 会听你的录音，给每个词打分并告诉你怎么改。</p>
+<p class="fr" lang="fr">Lisez des phrases en français à voix haute et voyez quels mots ont été bien compris. Ajoutez votre propre clé OpenAI : l'IA écoute votre enregistrement, note chaque mot et propose des corrections.</p>
 <h2 class="en" lang="en">Words</h2>
 <h2 class="zh" lang="zh-Hans">单词</h2>
+<h2 class="fr" lang="fr">Vocabulaire</h2>
 <p class="en" lang="en">Flashcards with spaced repetition, so each word comes back just before you'd forget it, plus quizzes for every deck and every unit.</p>
 <p class="zh" lang="zh-Hans">间隔重复的单词卡片，每个词会在你快忘的时候再出现；每个词库、每个单元都可以做测验。</p>
+<p class="fr" lang="fr">Des cartes avec répétition espacée, pour que chaque mot revienne juste avant que vous ne l'oubliiez, et des quiz pour chaque liste et chaque unité.</p>
 <h2 class="en" lang="en">Grammar</h2>
 <h2 class="zh" lang="zh-Hans">语法</h2>
+<h2 class="fr" lang="fr">Grammaire</h2>
 <p class="en" lang="en">Short lessons with example sentences you can listen to, and exercises that are checked automatically. Each round draws a new mix of questions.</p>
 <p class="zh" lang="zh-Hans">简短的讲解，例句可以点开听；练习题自动判分，每一轮抽到的题都不一样。</p>
+<p class="fr" lang="fr">De courtes leçons avec des phrases d'exemple à écouter, et des exercices corrigés automatiquement. Chaque série propose un nouveau mélange de questions.</p>
 </div>
 <p class="en muted" lang="en">For iPhone and iPad, iOS 26 or later. Interface in English and Simplified Chinese.</p>
 <p class="zh muted" lang="zh-Hans">适用于 iPhone 和 iPad，iOS 26 及以上。界面有英文和简体中文。</p>
+<p class="fr muted" lang="fr">Pour iPhone et iPad, iOS 26 ou version ultérieure. Interface en anglais et en chinois simplifié.</p>
 <div class="buttons">
-  <a class="brick primary" href="support.html"><span class="en">Support</span><span class="zh">技术支持</span></a>
-  <a class="brick" href="privacy.html"><span class="en">Privacy policy</span><span class="zh">隐私政策</span></a>
+  <a class="brick primary" href="support.html"><span class="en" lang="en">Support</span><span class="zh" lang="zh-Hans">技术支持</span><span class="fr" lang="fr">Assistance</span></a>
+  <a class="brick" href="privacy.html"><span class="en" lang="en">Privacy policy</span><span class="zh" lang="zh-Hans">隐私政策</span><span class="fr" lang="fr">Politique de confidentialité</span></a>
 </div>
 <h2 class="en" lang="en">About AI feedback</h2>
 <h2 class="zh" lang="zh-Hans">关于 AI 点评</h2>
+<h2 class="fr" lang="fr">À propos des retours de l'IA</h2>
 <p class="en" lang="en">Pronunciation feedback is produced automatically, by on-device speech recognition or, if you turn it on, by OpenAI. It can be wrong. Use it as a guide, and check with a teacher when in doubt.</p>
 <p class="zh" lang="zh-Hans">发音点评由本机语音识别或（你开启后的）OpenAI 自动生成，可能出错。请把它当作参考，有疑问时请教老师。</p>
+<p class="fr" lang="fr">Les retours sur la prononciation sont produits automatiquement, par la reconnaissance vocale de l'appareil ou, si vous l'activez, par OpenAI. Ils peuvent se tromper. Servez-vous-en comme d'un guide et, en cas de doute, demandez à un professeur.</p>
 <h2 class="en" lang="en">Course content</h2>
 <h2 class="zh" lang="zh-Hans">课程内容</h2>
+<h2 class="fr" lang="fr">Contenu des cours</h2>
 <p class="en" lang="en">Course units follow the topics of a French course. All explanations, example sentences and exercises in Parlons are written for this app. Parlons is not affiliated with or endorsed by any publisher.</p>
 <p class="zh" lang="zh-Hans">课程单元按法语课程的主题编排，App 里的讲解、例句和练习都是为本 App 编写的。Parlons 与任何出版社都没有关联，也未获其认可。</p>
+<p class="fr" lang="fr">Les unités suivent les thèmes d'un cours de français. Toutes les explications, phrases d'exemple et exercices de Parlons ont été écrits pour cette app. Parlons n'est affilié à aucun éditeur et n'est approuvé par aucun d'entre eux.</p>
 </main>
 <footer>
   <nav>
-    <a href="index.html"><span class="en">Home</span><span class="zh">首页</span></a>
-    <a href="privacy.html"><span class="en">Privacy policy</span><span class="zh">隐私政策</span></a>
-    <a href="support.html"><span class="en">Support</span><span class="zh">技术支持</span></a>
+    <a href="index.html"><span class="en" lang="en">Home</span><span class="zh" lang="zh-Hans">首页</span><span class="fr" lang="fr">Accueil</span></a>
+    <a href="privacy.html"><span class="en" lang="en">Privacy policy</span><span class="zh" lang="zh-Hans">隐私政策</span><span class="fr" lang="fr">Confidentialité</span></a>
+    <a href="support.html"><span class="en" lang="en">Support</span><span class="zh" lang="zh-Hans">技术支持</span><span class="fr" lang="fr">Assistance</span></a>
   </nav>
-  <div>Parlons</div>
+  <div>© 2026 Ryan Wei</div>
 </footer>
 </body>
 </html>
